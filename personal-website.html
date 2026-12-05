@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Mazharul — BBA graduate in Management Studies, now pursuing an MBA in HRM at PSTU. App builder and graphics designer; creator of StudyPlano, MGTLink and CalcBox." />
+    <link rel="icon" href="data:," />
+    <title>Mazharul — App Builder &amp; Graphics Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --teal: #107C88;
+        --teal-bright: #2FB3C2;
+        --hero-1: #04222B;
+        --hero-2: #07333F;
+        --hero-3: #0A4A57;
+        --bg: #F6F9F9;
+        --surface: #FFFFFF;
+        --surface-2: #EDF4F4;
+        --ink: #0B2229;
+        --ink-soft: #3E5A61;
+        --ink-faint: #6E8A91;
+        --line: #DCE8E9;
+        --on-hero: #EAF6F7;
+        --on-hero-soft: #A9CBD0;
+        --chip-bg: rgba(16, 124, 136, .09);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06191F;
+          --surface: #0A242C;
+          --surface-2: #0D2D36;
+          --ink: #EAF4F5;
+          --ink-soft: #A9C4C9;
+          --ink-faint: #73939B;
+          --line: #173A44;
+          --chip-bg: rgba(47, 179, 194, .13);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .bn { font-family: "Hind Siliguri", "Manrope", sans-serif; }
+      h1, h2, h3, .display {
+        font-family: "Archivo", "Manrope", sans-serif;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      a { color: var(--teal); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 18px; padding-bottom: 18px;
+      }
+      .nav-name {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 19px;
+        color: var(--on-hero); text-decoration: none; letter-spacing: -0.01em;
+      }
+      .nav-name span { color: var(--teal-bright); }
+      .nav-links { display: flex; gap: 4px; align-items: center; }
+      .nav-links a {
+        color: var(--on-hero-soft); text-decoration: none; font-weight: 600; font-size: 15px;
+        padding: 10px 13px; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center;
+        transition: color .18s ease, background .18s ease;
+      }
+      .nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+      .nav-links a.nav-cta {
+        background: var(--teal); color: #fff; margin-left: 6px;
+      }
+      .nav-links a.nav-cta:hover { background: #0d6a75; }
+      @media (max-width: 560px) {
+        .nav-links a:not(.nav-cta) { display: none; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 52%, var(--hero-3) 115%);
+        color: var(--on-hero);
+        padding: 128px 0 0;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero::after {
+        content: ""; position: absolute; right: -140px; top: -140px;
+        width: 420px; height: 420px; border-radius: 50%;
+        border: 1.5px solid rgba(47, 179, 194, .22);
+        box-shadow: 0 0 0 44px rgba(47,179,194,.05), 0 0 0 96px rgba(47,179,194,.03);
+        pointer-events: none;
+      }
+      .badge {
+        display: inline-flex; align-items: center; gap: 9px;
+        border: 1px solid rgba(169, 203, 208, .35); border-radius: 999px;
+        padding: 8px 15px; font-size: 13.5px; font-weight: 600; color: var(--on-hero);
+        background: rgba(255,255,255,.05);
+      }
+      .badge .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: #35D99A; box-shadow: 0 0 0 4px rgba(53, 217, 154, .18);
+        flex: none;
+      }
+      .hero h1 {
+        font-size: clamp(2.55rem, 7.4vw, 4.9rem);
+        font-weight: 800; color: #fff;
+        margin: 30px 0 0; max-width: 15ch;
+      }
+      .hero h1 em { font-style: normal; color: var(--teal-bright); }
+      .hero-role {
+        margin: 22px 0 0; font-family: "Archivo", sans-serif; font-weight: 700;
+        font-size: clamp(1rem, 2.6vw, 1.25rem); color: #fff; letter-spacing: .01em;
+      }
+      .hero-role span { color: var(--teal-bright); }
+      .hero-intro {
+        margin: 26px 0 0; max-width: 56ch; font-size: clamp(1.02rem, 2.4vw, 1.2rem);
+        color: var(--on-hero-soft); line-height: 1.7;
+      }
+      .hero-intro strong { color: var(--on-hero); font-weight: 700; }
+      .hero-bn { margin: 14px 0 0; color: var(--on-hero-soft); font-size: 16.5px; opacity: .85; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 52px; padding: 13px 26px; border-radius: 999px;
+        font-weight: 700; font-size: 16px; text-decoration: none; border: 0; cursor: pointer;
+        font-family: inherit; transition: transform .16s ease, background .16s ease, border-color .16s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-primary { background: var(--teal); color: #fff; }
+      .btn-primary:hover { background: #0d6a75; }
+      .btn-ghost { background: transparent; color: var(--on-hero); border: 1.5px solid rgba(169,203,208,.45); }
+      .btn-ghost:hover { border-color: var(--on-hero); }
+      .btn-dark { background: var(--ink); color: var(--bg); }
+      .btn-dark:hover { opacity: .88; }
+
+      /* Stats strip */
+      .stats {
+        margin-top: 58px; border-top: 1px solid rgba(169, 203, 208, .22);
+        display: grid; grid-template-columns: repeat(3, 1fr);
+      }
+      .stat { padding: 26px 10px 32px 0; }
+      .stat + .stat { border-left: 1px solid rgba(169, 203, 208, .22); padding-left: 26px; }
+      .stat b {
+        display: block; font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(2rem, 5.5vw, 3rem); color: #fff; line-height: 1;
+      }
+      .stat span { display: block; margin-top: 8px; color: var(--on-hero-soft); font-size: 14.5px; font-weight: 600; }
+      @media (max-width: 560px) {
+        .stat + .stat { padding-left: 16px; }
+        .stat span { font-size: 13px; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 92px 0 0; }
+      .kicker {
+        font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--teal); margin: 0 0 18px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .kicker::after { content: ""; height: 1px; width: 52px; background: var(--teal); opacity: .45; }
+      .statement { font-size: clamp(1.7rem, 4.6vw, 2.7rem); font-weight: 800; max-width: 22ch; }
+      .statement em { font-style: normal; color: var(--teal); }
+
+      .about-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 54px; margin-top: 40px; }
+      @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+      .about-grid p { margin: 0 0 18px; color: var(--ink-soft); font-size: 17.5px; }
+      .about-grid p strong { color: var(--ink); }
+      .journey { list-style: none; margin: 0; padding: 0; }
+      .journey li {
+        display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line);
+      }
+      .journey li:first-child { border-top: 0; padding-top: 2px; }
+      .journey .n {
+        font-family: "Archivo", sans-serif; font-weight: 800; color: var(--teal);
+        font-size: 15px; padding-top: 3px; flex: none; width: 30px;
+      }
+      .journey b { display: block; font-size: 16.5px; }
+      .journey span { color: var(--ink-soft); font-size: 15px; }
+
+      /* ---------- Work ---------- */
+      .work-list { margin-top: 46px; border-top: 1px solid var(--line); }
+      .work-item {
+        display: grid; grid-template-columns: 120px 1fr auto; gap: 28px;
+        padding: 40px 6px; border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      @media (max-width: 720px) {
+        .work-item { grid-template-columns: 1fr; gap: 12px; padding: 32px 2px; }
+      }
+      .work-num {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 17px; color: var(--ink-faint);
+        padding-top: 10px; white-space: nowrap;
+      }
+      .work-num b { color: var(--teal); font-size: 30px; display: block; line-height: 1; margin-bottom: 6px; }
+      .work-item h3 { font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 800; }
+      .work-item h3 .live-dot {
+        display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+        background: #35D99A; margin-left: 10px; vertical-align: middle;
+        box-shadow: 0 0 0 4px rgba(53, 217, 154, .16);
+      }
+      .work-role { margin: 6px 0 0; font-weight: 700; color: var(--teal); font-size: 15px; }
+      .work-desc { margin: 14px 0 0; color: var(--ink-soft); max-width: 58ch; font-size: 17px; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .tag {
+        font-size: 13px; font-weight: 700; color: var(--ink-soft);
+        background: var(--chip-bg); border-radius: 999px; padding: 6px 13px;
+      }
+      .work-link {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+        min-height: 48px; padding: 11px 22px; border-radius: 999px;
+        background: var(--teal); color: #fff; font-weight: 700; font-size: 15.5px; text-decoration: none;
+        transition: background .16s ease; white-space: nowrap;
+      }
+      .work-link:hover { background: #0d6a75; }
+      .work-soon {
+        display: inline-flex; align-items: center; margin-top: 6px; min-height: 48px;
+        padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 15.5px;
+        color: var(--ink-faint); border: 1.5px dashed var(--line); white-space: nowrap;
+      }
+
+      /* ---------- Education ---------- */
+      .edu-list { margin-top: 42px; border-top: 1px solid var(--line); }
+      .edu-item {
+        display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: start;
+        padding: 30px 4px; border-bottom: 1px solid var(--line);
+      }
+      .edu-item h3 { font-size: clamp(1.35rem, 3.4vw, 1.8rem); font-weight: 800; }
+      .edu-item h3 span { color: var(--teal); }
+      .edu-item p { margin: 8px 0 0; color: var(--ink-soft); font-size: 16.5px; max-width: 60ch; }
+      .pill {
+        font-size: 13px; font-weight: 700; border-radius: 999px; padding: 7px 14px; white-space: nowrap;
+      }
+      .pill-now { background: var(--teal); color: #fff; }
+      .pill-done { background: var(--chip-bg); color: var(--ink-soft); }
+      @media (max-width: 560px) { .edu-item { grid-template-columns: 1fr; } }
+
+      /* ---------- Services ---------- */
+      .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+      @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr; } }
+      .service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px 30px; }
+      .service .svc-n { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 15px; color: var(--teal); }
+      .service h3 { font-size: 22px; font-weight: 800; margin-top: 12px; }
+      .service > p { margin: 10px 0 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; }
+      .service ul { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+      .service ul li { padding: 5px 0; font-size: 15px; font-weight: 600; color: var(--ink-soft); display: flex; gap: 10px; align-items: baseline; }
+      .service ul li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex: none; transform: translateY(-2px); }
+      .svc-tools { margin: 16px 0 0; font-size: 14px; font-weight: 700; color: var(--ink-faint); }
+      .svc-tools b { color: var(--teal); }
+
+      /* ---------- Skills ---------- */
+      .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 54px; margin-top: 40px; }
+      @media (max-width: 720px) { .skills-grid { grid-template-columns: 1fr; } }
+      .skill {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+        padding: 20px 0; border-top: 1px solid var(--line);
+      }
+      .skill b { font-family: "Archivo", sans-serif; font-size: 19px; font-weight: 700; }
+      .skill span { color: var(--ink-soft); font-size: 15px; text-align: right; }
+
+      /* ---------- Process ---------- */
+      .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+      @media (max-width: 900px) { .process-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .process-grid { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 30px; }
+      .step .step-n { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 15px; color: var(--teal); }
+      .step h3 { font-size: 21px; font-weight: 800; margin-top: 12px; }
+      .step p { margin: 10px 0 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { margin-top: 40px; border-top: 1px solid var(--line); }
+      details.faq { border-bottom: 1px solid var(--line); }
+      details.faq summary {
+        list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px;
+        padding: 22px 4px; min-height: 56px;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary .plus {
+        flex: none; width: 34px; height: 34px; border-radius: 50%;
+        border: 1.5px solid var(--line); display: grid; place-items: center;
+        font-size: 20px; font-weight: 600; color: var(--teal); transition: transform .2s ease;
+      }
+      details.faq[open ] summary .plus { transform: rotate(45deg); }
+      details.faq .faq-body { padding: 0 4px 26px; color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+      /* ---------- Footer CTA ---------- */
+      .cta {
+        margin-top: 96px;
+        background: linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 120%);
+        color: var(--on-hero); padding: 84px 0 46px;
+      }
+      .cta h2 { font-size: clamp(2.3rem, 7vw, 4.3rem); font-weight: 800; color: #fff; max-width: 13ch; }
+      .cta h2 em { font-style: normal; color: var(--teal-bright); }
+      .cta p { margin: 22px 0 0; color: var(--on-hero-soft); max-width: 52ch; font-size: 18px; }
+      .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; align-items: center; }
+      .copy-note { font-size: 14.5px; color: var(--on-hero-soft); font-weight: 600; min-height: 22px; }
+      .footer-bottom {
+        margin-top: 70px; padding-top: 24px; border-top: 1px solid rgba(169,203,208,.22);
+        display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; align-items: center;
+        color: var(--on-hero-soft); font-size: 14.5px;
+      }
+      .footer-bottom a { color: var(--on-hero); text-decoration: none; font-weight: 600; padding: 8px 2px; display: inline-block; }
+      .footer-bottom a:hover { color: var(--teal-bright); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <nav class="nav">
+        <div class="wrap nav-inner">
+          <a class="nav-name" href="#top">Mazharul<span>.</span></a>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#process">Process</a>
+            <a href="#faq">FAQ</a>
+            <a class="nav-cta" href="#contact">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="wrap" id="top">
+        <span class="badge"><span class="dot"></span> Available for work &amp; projects</span>
+        <h1>I build apps that solve real <em>campus &amp; study</em> problems.</h1>
+        <p class="hero-role">App Builder <span>&amp;</span> Graphics Designer</p>
+        <p class="hero-intro">
+          I'm <strong>Mazharul</strong> — a BBA graduate in Management Studies, now pursuing my MBA in HRM
+          at Patuakhali Science and Technology University (PSTU), who designs and ships apps in my spare hours,
+          and crafts logos, brands and visuals in between.
+          My software is already in daily use by job aspirants and by my own department's students and teachers.
+        </p>
+        <p class="hero-bn bn">পড়াশোনা আর ক্যাম্পাস-জীবনের আসল সমস্যাগুলোর জন্য অ্যাপ বানাই।</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">See my apps
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:mazharul.mrf@gmail.com">Get in touch</a>
+        </div>
+
+        <div class="stats" role="list" aria-label="Highlights">
+          <div class="stat" role="listitem"><b>3</b><span>Apps designed &amp; built</span></div>
+          <div class="stat" role="listitem"><b>2</b><span>Live on the web right now</span></div>
+          <div class="stat" role="listitem"><b>1</b><span>University department served</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= ABOUT ================= -->
+      <section id="about">
+        <div class="wrap">
+          <p class="kicker">About</p>
+          <h2 class="statement">A management student who <em>ships software</em>, not just studies it.</h2>
+          <div class="about-grid">
+            <div>
+              <p>
+                I completed my <strong>BBA (Honours) in Management Studies</strong> and am now pursuing my
+                <strong>MBA in HRM</strong> at PSTU — and somewhere between classes, I fell into building the tools
+                I wished existed. A planner for the BCS and bank-job grind. A proper app for my own department.
+                A calculator that does everything in one place.
+              </p>
+              <p>
+                I work end to end: the idea, the interface, the code, and the launch. My web apps are built with
+                <strong>React and Firebase</strong>, and packaged for Android with Capacitor — so one codebase
+                reaches both the browser and the phone in a student's pocket.
+              </p>
+              <p>
+                Alongside the apps and my MBA studies, I also do <strong>graphics design work</strong> — logos,
+                brand identities, social media designs and posters for people and small teams who need a
+                clean, professional look.
+              </p>
+              <p>
+                The rule I build by is simple: if real students won't open it every day, it isn't finished.
+              </p>
+            </div>
+            <ol class="journey">
+              <li>
+                <span class="n">01</span>
+                <div><b>The classroom</b><span>BBA in Management Studies, now an MBA in HRM — Patuakhali Science and Technology University.</span></div>
+              </li>
+              <li>
+                <span class="n">02</span>
+                <div><b>The first build</b><span>StudyPlano — born from the chaos of BCS &amp; bank-job preparation.</span></div>
+              </li>
+              <li>
+                <span class="n">03</span>
+                <div><b>The department app</b><span>MGTLink — notices, syllabus and results for PSTU Management Studies.</span></div>
+              </li>
+              <li>
+                <span class="n">04</span>
+                <div><b>Now</b><span>Building, maintaining and improving all three apps — and open to new projects.</span></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDUCATION ================= -->
+      <section id="education">
+        <div class="wrap">
+          <p class="kicker">Education</p>
+          <h2 class="statement">Management by degree, <em>people by specialization</em>.</h2>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div>
+                <h3>MBA — <span>HRM</span></h3>
+                <p>Master of Business Administration in Human Resource Management, Patuakhali Science and Technology University (PSTU). Building on the management foundation with a focus on people, teams and organizations.</p>
+              </div>
+              <span class="pill pill-now">Currently studying</span>
+            </div>
+            <div class="edu-item">
+              <div>
+                <h3>BBA (Honours) — <span>Management Studies</span></h3>
+                <p>Bachelor of Business Administration (Honours) with a major in Management Studies, Patuakhali Science and Technology University (PSTU) — the same department MGTLink now serves.</p>
+              </div>
+              <span class="pill pill-done">Completed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SERVICES ================= -->
+      <section id="services">
+        <div class="wrap">
+          <p class="kicker">Services</p>
+          <h2 class="statement">What I <em>can do for you</em>.</h2>
+          <div class="services-grid">
+            <div class="service">
+              <span class="svc-n">01</span>
+              <h3>App Development</h3>
+              <p>Web and Android apps built end to end — from the first idea to a live product real people use every day, like StudyPlano and MGTLink.</p>
+              <ul>
+                <li>Web apps (React + Firebase)</li>
+                <li>Android apps via Capacitor</li>
+                <li>Department &amp; campus tools</li>
+                <li>Study &amp; productivity apps</li>
+              </ul>
+            </div>
+            <div class="service">
+              <span class="svc-n">02</span>
+              <h3>Graphics Design</h3>
+              <p>Clean, professional visuals that make a person, page or small business look established — designed to be noticed and remembered.</p>
+              <ul>
+                <li>Logo design</li>
+                <li>Brand identity</li>
+                <li>Social media design</li>
+                <li>Posters &amp; banners</li>
+              </ul>
+              <p class="svc-tools">Tools: <b>Adobe Photoshop</b> · <b>Adobe Illustrator</b> · <b>Canva</b></p>
+            </div>
+            <div class="service">
+              <span class="svc-n">03</span>
+              <h3>UI Design</h3>
+              <p>The interfaces inside my own apps — mobile-first screens designed around the one job the app must do well, tested on real phones.</p>
+              <ul>
+                <li>Mobile-first app screens</li>
+                <li>Simple, obvious flows</li>
+                <li>Design that survives real use</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WORK ================= -->
+      <section id="work">
+        <div class="wrap">
+          <p class="kicker">Selected Work</p>
+          <h2 class="statement">Three apps, <em>three real problems</em>.</h2>
+
+          <div class="work-list">
+            <article class="work-item">
+              <div class="work-num"><b>01</b>01 / 03</div>
+              <div>
+                <h3>StudyPlano<span class="live-dot" title="Live"></span></h3>
+                <p class="work-role">Study planner for BCS &amp; bank-job aspirants</p>
+                <p class="work-desc">
+                  Preparing for BCS and bank jobs means juggling syllabi, question practice, deadlines and a flood of
+                  circulars. StudyPlano pulls it into one calm workspace — a question bank for daily practice, a focus
+                  timer with study plans, the latest job circulars, and current-affairs news to stay exam-ready.
+                </p>
+                <div class="tags">
+                  <span class="tag">React</span><span class="tag">Firebase</span><span class="tag">Question Bank</span><span class="tag">Focus Timer</span><span class="tag">Android + Web</span>
+                </div>
+              </div>
+              <a class="work-link" href="https://studyplano.vercel.app" target="_blank" rel="noopener">Visit live app
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </article>
+
+            <article class="work-item">
+              <div class="work-num"><b>02</b>02 / 03</div>
+              <div>
+                <h3>MGTLink<span class="live-dot" title="Live"></span></h3>
+                <p class="work-role">Department app — Management Studies, PSTU</p>
+                <p class="work-desc">
+                  My own department, in one app. MGTLink gives the students and teachers of the Department of
+                  Management Studies at PSTU a single place for official notices, course syllabus and exam
+                  results — no more hunting through notice boards and group chats.
+                </p>
+                <div class="tags">
+                  <span class="tag">React</span><span class="tag">Firebase</span><span class="tag">Notices</span><span class="tag">Syllabus</span><span class="tag">Results</span>
+                </div>
+              </div>
+              <a class="work-link" href="https://mgtlink.vercel.app" target="_blank" rel="noopener">Visit live app
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </article>
+
+            <article class="work-item">
+              <div class="work-num"><b>03</b>03 / 03</div>
+              <div>
+                <h3>CalcBox</h3>
+                <p class="work-role">All-in-one calculator app</p>
+                <p class="work-desc">
+                  One calculator instead of five. CalcBox brings everyday arithmetic, scientific functions and
+                  unit conversions together in a single fast app — built for the quick calculations students and
+                  professionals run into all day. Currently in development for Android.
+                </p>
+                <div class="tags">
+                  <span class="tag">React Native</span><span class="tag">Android</span><span class="tag">Scientific</span><span class="tag">Converters</span>
+                </div>
+              </div>
+              <span class="work-soon">Coming to Android</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills">
+        <div class="wrap">
+          <p class="kicker">Skills</p>
+          <h2 class="statement">The toolkit behind <em>every build</em>.</h2>
+          <div class="skills-grid">
+            <div class="skill"><b>React</b><span>Interfaces for my web apps</span></div>
+            <div class="skill"><b>Graphics Design</b><span>Logos, branding, social media &amp; posters</span></div>
+            <div class="skill"><b>Adobe Photoshop</b><span>Photo editing &amp; social media designs</span></div>
+            <div class="skill"><b>Adobe Illustrator</b><span>Logos &amp; vector brand work</span></div>
+            <div class="skill"><b>Canva</b><span>Posters, banners &amp; quick social posts</span></div>
+            <div class="skill"><b>JavaScript</b><span>The language everything runs on</span></div>
+            <div class="skill"><b>Firebase</b><span>Auth, database &amp; hosting backend</span></div>
+            <div class="skill"><b>Capacitor</b><span>Web apps packaged for Android</span></div>
+            <div class="skill"><b>Android App Building</b><span>From codebase to installable APK</span></div>
+            <div class="skill"><b>UI Design</b><span>Clean, mobile-first product design</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section id="process">
+        <div class="wrap">
+          <p class="kicker">Process</p>
+          <h2 class="statement">How an idea becomes <em>an app people open daily</em>.</h2>
+          <div class="process-grid">
+            <div class="step">
+              <span class="step-n">Step 01</span>
+              <h3>Idea</h3>
+              <p>Every app starts with a problem I've watched real people struggle with — a messy study routine, a notice nobody saw.</p>
+            </div>
+            <div class="step">
+              <span class="step-n">Step 02</span>
+              <h3>Design</h3>
+              <p>Mobile-first screens, sketched around the one job the app must do well. If it isn't obvious in five seconds, it gets redrawn.</p>
+            </div>
+            <div class="step">
+              <span class="step-n">Step 03</span>
+              <h3>Build</h3>
+              <p>React and Firebase, built in small working pieces and tested on a real phone — the way students will actually use it.</p>
+            </div>
+            <div class="step">
+              <span class="step-n">Step 04</span>
+              <h3>Launch</h3>
+              <p>Ship it live, put it in users' hands, and keep improving from real feedback. Launch day is the start, not the finish.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section id="faq">
+        <div class="wrap">
+          <p class="kicker">FAQ</p>
+          <h2 class="statement">Questions, <em>answered straight</em>.</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>What kind of apps do you build?<span class="plus" aria-hidden="true">+</span></summary>
+              <p class="faq-body">Practical web and Android apps for students and campus life — study tools like StudyPlano, department services like MGTLink, and everyday utilities like CalcBox. If a problem repeats every day for a lot of people, it's a good candidate for an app.</p>
+            </details>
+            <details class="faq">
+              <summary>Are StudyPlano and MGTLink free to use?<span class="plus" aria-hidden="true">+</span></summary>
+              <p class="faq-body">Yes. Both are live on the web and free — StudyPlano for anyone preparing for BCS or bank jobs, and MGTLink for the students and teachers of the Department of Management Studies at PSTU.</p>
+            </details>
+            <details class="faq">
+              <summary>Can you build an app for my department or organization?<span class="plus" aria-hidden="true">+</span></summary>
+              <p class="faq-body">That's exactly the kind of project I enjoy — MGTLink started the same way. Send me an email describing what you need, and I'll reply with honest thoughts on scope and timeline.</p>
+            </details>
+            <details class="faq">
+              <summary>What do you build with?<span class="plus" aria-hidden="true">+</span></summary>
+              <p class="faq-body">React and JavaScript on the front end, Firebase for authentication and data, and Capacitor to package the same codebase as an Android app. One codebase, both web and phone.</p>
+            </details>
+            <details class="faq">
+              <summary>Where are you based?<span class="plus" aria-hidden="true">+</span></summary>
+              <p class="faq-body">At Patuakhali Science and Technology University in Bangladesh, where I'm pursuing my MBA in HRM after completing my BBA in Management Studies. I work with people remotely, wherever they are.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= CTA FOOTER ================= -->
+    <footer class="cta" id="contact">
+      <div class="wrap">
+        <h2>Let's build <em>something</em> useful.</h2>
+        <p>Have an idea for an app, a project for your department, or a logo and visuals that need designing? My inbox is open.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:mazharul.mrf@gmail.com">mazharul.mrf@gmail.com</a>
+          <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
+          <a class="btn btn-ghost" href="https://github.com/mazharulmrf-mrf" target="_blank" rel="noopener">GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> Mazharul · MBA in HRM, PSTU</span>
+          <span class="bn">ধন্যবাদ — thanks for stopping by.</span>
+          <span>
+            <a href="https://studyplano.vercel.app" target="_blank" rel="noopener">StudyPlano</a> ·
+            <a href="https://mgtlink.vercel.app" target="_blank" rel="noopener">MGTLink</a> ·
+            <a href="https://github.com/mazharulmrf-mrf" target="_blank" rel="noopener">GitHub</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var copyBtn = document.getElementById('copyEmail');
+      var copyNote = document.getElementById('copyNote');
+      copyBtn.addEventListener('click', function () {
+        var email = 'mazharul.mrf@gmail.com';
+        function done() { copyNote.textContent = 'Email copied — talk soon!'; }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); }
+          catch (e) { copyNote.textContent = email; }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, fallback);
+        } else { fallback(); }
+      });
+    </script>
+  </body>
+</html>
