@@ -9,7 +9,7 @@
     <title>Mazharul — App Builder &amp; Graphics Designer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #F4F4F2;
@@ -36,6 +36,7 @@
         --foot-ink: #F4F4F2;
         --foot-soft: #A9A9A1;
         --foot-line: rgba(244, 244, 242, .22);
+        --bar-bg: rgba(244, 244, 242, .82);
         --radius: 16px;
       }
       @media (prefers-color-scheme: dark) {
@@ -64,6 +65,7 @@
           --foot-ink: #131311;
           --foot-soft: #55554F;
           --foot-line: rgba(19, 19, 17, .2);
+          --bar-bg: rgba(13, 13, 12, .82);
         }
       }
       * { box-sizing: border-box; }
@@ -86,6 +88,10 @@
       :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
       .bn { font-family: "Hind Siliguri", "Manrope", sans-serif; }
       h1, h2 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.04; letter-spacing: -0.01em; margin: 0; }
+      h1 .tone, h2 .tone { font-style: italic; font-weight: 450; }
+      section[id], footer[id] { scroll-margin-top: 84px; }
+      .reveal { transform: translateY(14px); transition: transform .7s cubic-bezier(.22, .61, .36, 1); }
+      .reveal.in { transform: none; }
       h3 { font-family: "Archivo", "Manrope", sans-serif; line-height: 1.15; margin: 0; }
       a { color: var(--ink); }
       .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
@@ -97,8 +103,14 @@
 
       /* ---------- Top bar ---------- */
       .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--bar-bg);
+        -webkit-backdrop-filter: blur(12px) saturate(1.35); backdrop-filter: blur(12px) saturate(1.35);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
         display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        padding: 20px 0 18px;
+        padding-top: 14px; padding-bottom: 14px;
       }
       .brand {
         display: inline-flex; align-items: center; gap: 10px;
@@ -132,7 +144,7 @@
 
       /* ---------- Hero panel ---------- */
       .hero-panel {
-        background: var(--panel); border-radius: 28px; overflow: hidden;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
         display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px;
         padding: 54px 54px 0;
       }
@@ -147,7 +159,8 @@
         padding: 7px 14px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft);
       }
       .avail svg { color: var(--ink); flex: none; }
-      .avail .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); flex: none; }
+      .avail .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); flex: none; animation: pulse 2.6s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(128, 128, 120, .45); } 55% { box-shadow: 0 0 0 6px rgba(128, 128, 120, 0); } }
       .hero-copy h1 { font-size: clamp(2.7rem, 5.6vw, 4.35rem); margin-top: 26px; }
       .hero-copy h1 .tone { color: var(--tone); display: block; }
       .hero-intro { margin: 22px 0 0; color: var(--ink-soft); font-size: 17px; line-height: 1.65; max-width: 44ch; }
@@ -161,10 +174,12 @@
       }
       .btn-solid { background: var(--btn); color: var(--btn-ink); }
       .btn-solid:hover { opacity: .86; }
+      .btn-solid svg, .btn-ghost svg { transition: transform .18s ease; }
+      .btn-solid:hover svg, .btn-ghost:hover svg { transform: translate(2px, -2px); }
       .btn-ghost { border: 1.5px solid var(--ghost-line); color: var(--ink); background: transparent; }
       .btn-ghost:hover { border-color: var(--ink-faint); }
       .btn-solid:active, .btn-ghost:active { transform: scale(.98); }
-      .stats { display: flex; flex-wrap: wrap; gap: 18px 46px; margin-top: 42px; }
+      .stats { display: flex; flex-wrap: wrap; gap: 18px 46px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--ghost-line); }
       .stat b {
         display: block; font-family: "Fraunces", Georgia, serif; font-weight: 600;
         font-size: 34px; line-height: 1; color: var(--ink);
@@ -216,6 +231,7 @@
       /* ---------- Marquee ---------- */
       .marquee { background: var(--mq-bg); color: var(--mq-ink); overflow: hidden; padding: 16px 0; margin-top: 38px; }
       .mq-track { display: flex; width: max-content; animation: mq 28s linear infinite; }
+      .marquee:hover .mq-track { animation-play-state: paused; }
       .mq-group {
         display: flex; align-items: center; gap: 36px; padding-right: 36px;
         font-family: "Archivo", sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap;
@@ -240,8 +256,10 @@
       .proj-list { margin-top: 40px; border-bottom: 1px solid var(--line); }
       .proj {
         display: grid; grid-template-columns: 58px 1fr auto; gap: 8px 22px;
-        padding: 28px 6px; border-top: 1px solid var(--line); align-items: start;
+        padding: 28px 14px; margin: 0 -14px; border-top: 1px solid var(--line); align-items: start;
+        border-radius: 12px; transition: background .2s ease;
       }
+      .proj:hover { background: var(--panel); }
       .proj-num { font-weight: 800; font-size: 14px; color: var(--ink-faint); padding-top: 7px; font-family: "Archivo", sans-serif; }
       .proj h3 { font-size: 24px; font-weight: 800; }
       .proj p { margin: 8px 0 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; max-width: 52ch; }
@@ -257,6 +275,8 @@
         font-weight: 700; font-size: 15.5px; text-decoration: none; color: var(--ink); min-height: 44px;
       }
       .proj-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .proj-link svg { transition: transform .18s ease; }
+      .proj-link:hover svg { transform: translate(2px, -2px); }
       .proj-soon { font-weight: 700; font-size: 15.5px; color: var(--ink-faint); min-height: 44px; display: inline-flex; align-items: center; }
       @media (max-width: 640px) {
         .proj { grid-template-columns: 38px 1fr; }
@@ -270,6 +290,7 @@
         overflow: hidden; transition: background .2s ease, border-color .2s ease;
       }
       .svc.open { background: var(--open-bg); border-color: var(--open-bg); }
+      .svc:not(.open):hover { border-color: var(--ink-faint); }
       .svc-head {
         width: 100%; display: flex; align-items: center; gap: 18px;
         background: none; border: 0; cursor: pointer; text-align: left;
@@ -333,9 +354,52 @@
       }
       .work-arrow { flex: none; color: var(--ink-faint); margin-top: 3px; }
       .work-card:hover .work-arrow { color: var(--ink); }
+      .work-thumb { transition: box-shadow .3s ease; }
+      .work-card:hover .work-thumb { box-shadow: 0 16px 34px rgba(10, 10, 10, .22); }
+      .work-arrow { transition: transform .2s ease, color .2s ease; }
+      .work-card:hover .work-arrow { transform: translate(2px, -2px); }
       .sub-head { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; margin: 62px 0 0; }
       .design-note a { color: var(--ink); font-weight: 700; text-decoration: none; }
       .design-note a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+      /* ---------- Experience ---------- */
+      .exp-list { margin-top: 40px; border-bottom: 1px solid var(--line); }
+      .exp {
+        display: grid; grid-template-columns: 1fr auto; gap: 4px 24px;
+        padding: 26px 6px; border-top: 1px solid var(--line); align-items: start;
+      }
+      .exp h3 { font-size: 21px; font-weight: 800; }
+      .exp .exp-org { margin: 4px 0 0; font-weight: 700; font-size: 15px; color: var(--ink-soft); }
+      .exp .exp-desc { margin: 8px 0 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; max-width: 56ch; }
+      .exp-date {
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 13.5px;
+        color: var(--ink-faint); white-space: nowrap; padding-top: 6px; text-align: right;
+      }
+      @media (max-width: 640px) {
+        .exp { grid-template-columns: 1fr; }
+        .exp-date { text-align: left; padding-top: 2px; order: -1; }
+      }
+      .lead-list { margin-top: 26px; border-bottom: 1px solid var(--line); }
+      .lead {
+        display: grid; grid-template-columns: 1fr auto; gap: 2px 24px;
+        padding: 18px 6px; border-top: 1px solid var(--line); align-items: baseline;
+      }
+      .lead h4 { font-family: "Archivo", sans-serif; font-size: 16.5px; font-weight: 700; margin: 0; }
+      .lead h4 span { color: var(--ink-soft); font-weight: 600; }
+      .lead p { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; max-width: 58ch; }
+      .lead .exp-date { padding-top: 0; }
+      @media (max-width: 640px) {
+        .lead { grid-template-columns: 1fr; }
+        .lead .exp-date { order: -1; }
+      }
+      .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; margin-top: 28px; }
+      @media (max-width: 720px) { .skill-groups { grid-template-columns: 1fr; } }
+      .skill-group h4 { font-family: "Archivo", sans-serif; font-size: 15.5px; font-weight: 800; margin: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+      .chips span {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+        border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 600;
+      }
 
       /* ---------- Contact footer ---------- */
       .cta { margin-top: 88px; background: var(--foot-bg); color: var(--foot-ink); padding: 74px 0 40px; }
@@ -363,6 +427,11 @@
       }
       .copy-btn:hover { border-color: var(--foot-ink); color: var(--foot-ink); }
       .copy-note { font-size: 14.5px; color: var(--foot-ink); font-weight: 600; min-height: 22px; margin: 10px 0 0; }
+      .foot-mark {
+        margin: 52px 0 -6px; font-family: "Fraunces", Georgia, serif; font-weight: 600;
+        font-size: clamp(4.2rem, 15.5vw, 12.5rem); line-height: .95; letter-spacing: -0.015em;
+        color: var(--foot-soft); opacity: .16; white-space: nowrap; user-select: none;
+      }
       .footer-bottom {
         margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--foot-line);
         display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between; align-items: center;
@@ -373,18 +442,19 @@
   <body>
 
     <!-- ================= TOP BAR ================= -->
-    <div class="wrap-wide">
-      <header class="topbar">
+    <header class="topbar">
+      <div class="wrap-wide topbar-in">
         <a class="brand" href="#top"><span class="mark">M</span>Mazharul</a>
         <nav class="top-links" aria-label="Main">
           <a class="active" href="#top">Home</a>
           <a href="#apps">Apps</a>
+          <a href="#experience">Experience</a>
           <a href="#designs">Designs</a>
           <a href="#contact">Contact</a>
         </nav>
         <a class="btn-start" href="#contact">Start a project</a>
-      </header>
-    </div>
+      </div>
+    </header>
 
     <!-- ================= HERO ================= -->
     <div class="wrap-wide" id="top">
@@ -398,7 +468,7 @@
 
           <h1>Apps people use,<span class="tone">brands they remember.</span></h1>
 
-          <p class="hero-intro">I'm <strong>Mazharul</strong> — an app builder and graphics designer based in Bangladesh. I build apps students open every day, and design logos and visuals that stay in people's minds.</p>
+          <p class="hero-intro">I'm <strong>Mazharul</strong> — an app builder and graphics designer based in Bogura, Bangladesh. I build apps students open every day, and design logos and visuals that stay in people's minds. Most recently, I interned in marketing at <strong>ACI Fertilizer</strong>.</p>
 
           <div class="hero-btns">
             <a class="btn-solid" href="#apps">View projects
@@ -409,8 +479,8 @@
 
           <div class="stats">
             <div class="stat"><b>3</b><span>Apps built</span></div>
-            <div class="stat"><b>2</b><span>Live products</span></div>
-            <div class="stat"><b>4</b><span>Design services</span></div>
+            <div class="stat"><b>100+</b><span>Creatives designed</span></div>
+            <div class="stat"><b>3+</b><span>Years designing</span></div>
           </div>
 
           <p class="hero-edu"><b>BBA (Hons), Management Studies</b> · MBA in HRM, now studying · Patuakhali Science and Technology University</p>
@@ -509,6 +579,136 @@
                 <span class="proj-soon">Coming to Android</span>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <section id="experience">
+        <div class="wrap">
+          <p class="sec-label">Experience</p>
+          <h2 class="sec-title">Work &amp; <span class="tone">leadership</span></h2>
+          <p class="section-sub">Marketing, brand communications and design — from a national agribusiness to remote design teams and campus leadership.</p>
+
+          <div class="exp-list">
+            <article class="exp">
+              <div>
+                <h3>Marketing Intern — Digital &amp; Business Solutions</h3>
+                <p class="exp-org">ACI Fertilizer · ACI PLC</p>
+                <p class="exp-desc">Helped standardise digital marketing data and reporting across teams, and developed branding materials for rural farmer segments supporting marketing campaigns and field sales.</p>
+              </div>
+              <span class="exp-date">Jun – Sep 2025</span>
+            </article>
+
+            <article class="exp">
+              <div>
+                <h3>Social Media Graphics Designer</h3>
+                <p class="exp-org">Ganar Solutions · Remote</p>
+                <p class="exp-desc">Created marketing assets for multi-platform campaigns across Facebook, Instagram and LinkedIn, keeping brand communication consistent and professional on every channel.</p>
+              </div>
+              <span class="exp-date">Feb – May 2025</span>
+            </article>
+
+            <article class="exp">
+              <div>
+                <h3>Social Media Graphics Designer</h3>
+                <p class="exp-org">Glassesbd.com · Remote</p>
+                <p class="exp-desc">Designed and delivered 100+ social media creatives over two and a half years — product launches, promotional campaigns and seasonal marketing, aligned with the marketing team's goals.</p>
+              </div>
+              <span class="exp-date">Aug 2022 – Jan 2025</span>
+            </article>
+          </div>
+
+          <h3 class="sub-head">Leadership &amp; Volunteering</h3>
+
+          <div class="lead-list">
+            <article class="lead">
+              <div>
+                <h4>General Secretary <span>· HR Club, PSTU</span></h4>
+                <p>Led the flagship event “Fireside Chat: Inspiring Role Models in STEM” with the ICT Ministry — 250+ participants from multiple faculties, run jointly with the PSTU ESDM Club.</p>
+              </div>
+              <span class="exp-date">Nov 2024 – Apr 2025</span>
+            </article>
+
+            <article class="lead">
+              <div>
+                <h4>Vice President &amp; Executive Member <span>· PSTU Travelers' Society</span></h4>
+                <p>Planned and ran tours for 100+ travellers — budgets, vendor coordination and full trip logistics.</p>
+              </div>
+              <span class="exp-date">Sep 2024 – Aug 2025</span>
+            </article>
+
+            <article class="lead">
+              <div>
+                <h4>Chief of Staff &amp; Graphic Designer <span>· Hult Prize at PSTU</span></h4>
+                <p>Coordinated top-level program operations across all teams, and designed the branding and communication materials for the competition.</p>
+              </div>
+              <span class="exp-date">Jan 2022 – Aug 2023</span>
+            </article>
+
+            <article class="lead">
+              <div>
+                <h4>Graphic Designer <span>· PSTU Career Club</span></h4>
+                <p>Created visual content for career development workshops and student engagement programs.</p>
+              </div>
+              <span class="exp-date">Mar – Sep 2022</span>
+            </article>
+          </div>
+
+          <h3 class="sub-head">Education &amp; Training</h3>
+
+          <div class="lead-list">
+            <article class="lead">
+              <div>
+                <h4>MBA in Human Resource Management <span>· PSTU</span></h4>
+                <p>Currently studying, after completing the BBA in Management Studies at the same university.</p>
+              </div>
+              <span class="exp-date">In progress</span>
+            </article>
+
+            <article class="lead">
+              <div>
+                <h4>BBA (Hons), Management Studies <span>· Patuakhali Science and Technology University</span></h4>
+              </div>
+              <span class="exp-date">2020 – 2025</span>
+            </article>
+
+            <article class="lead">
+              <div>
+                <h4>HSC &amp; SSC, Science <span>· Govt. Azizul Haque College &amp; Bogura Zilla School</span></h4>
+                <p>GPA 5.00 out of 5.00 in both the HSC and SSC examinations.</p>
+              </div>
+              <span class="exp-date">2018 · 2016</span>
+            </article>
+
+            <article class="lead">
+              <div>
+                <h4>Professional Outsourcing Training — Graphic Design <span>· LEDP, ICT Division</span></h4>
+                <p>Advanced training in Adobe Creative Suite, design principles, brand development and freelancing skills, under the Government of Bangladesh.</p>
+              </div>
+              <span class="exp-date">2020</span>
+            </article>
+          </div>
+
+          <h3 class="sub-head">Core Skills</h3>
+
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h4>Management &amp; Leadership</h4>
+              <div class="chips"><span>Team Leadership</span><span>Project Coordination</span><span>Stakeholder Management</span><span>Event Management</span></div>
+            </div>
+            <div class="skill-group">
+              <h4>Marketing &amp; Brand Communications</h4>
+              <div class="chips"><span>Brand Communications</span><span>Social Media Marketing</span><span>Content Planning</span><span>Marketing Analytics</span></div>
+            </div>
+            <div class="skill-group">
+              <h4>Creative &amp; Business Tools</h4>
+              <div class="chips"><span>Adobe Photoshop</span><span>Adobe Illustrator</span><span>Canva</span><span>Microsoft Office</span><span>Google Workspace</span><span>Generative AI Tools</span></div>
+            </div>
+            <div class="skill-group">
+              <h4>Languages</h4>
+              <div class="chips"><span>Bengali — Native</span><span>English — Working Proficiency</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -676,6 +876,9 @@
           <a class="icon-btn" href="https://wa.me/mazharul.mrf" target="_blank" rel="noopener" aria-label="Chat with Mazharul on WhatsApp">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/mazharulmrf" target="_blank" rel="noopener" aria-label="Mazharul on LinkedIn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
           <a class="icon-btn" href="https://github.com/mazharulmrf-mrf" target="_blank" rel="noopener" aria-label="Mazharul on GitHub">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           </a>
@@ -691,6 +894,8 @@
           <span>© <span id="year">2026</span> Mazharul · MBA in HRM, PSTU</span>
           <span class="bn">ধন্যবাদ — thanks for stopping by.</span>
         </div>
+
+        <p class="foot-mark" aria-hidden="true">Mazharul</p>
       </div>
     </footer>
 
@@ -731,6 +936,20 @@
           });
         });
       });
+
+      // Gentle reveal on scroll (elements stay visible if IO is unavailable)
+      var revealEls = document.querySelectorAll('.hero-panel, .strip, section .sec-title, .proj-list, .exp-list, .lead-list, .skill-groups, .work-grid, .svc-list, .cta h2');
+      revealEls.forEach(function (el) { el.classList.add('reveal'); });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      }
 
       var copyBtn = document.getElementById('copyEmail');
       var copyNote = document.getElementById('copyNote');
