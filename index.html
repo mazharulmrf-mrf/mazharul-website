@@ -491,11 +491,11 @@
     /* --- Same-to-same Jordan desktop layout --- */
     .jnav { margin-inline: auto; }
     .gh-link { font-weight: 700; font-size: 14px; color: #111; text-decoration: none; white-space: nowrap; }
-    .jhero { display: flex; justify-content: space-between; gap: 28px; align-items: flex-start; padding-top: 26px; }
+    .jhero { display: flex; justify-content: space-between; gap: 28px; align-items: flex-start; padding-top: 14px; }
     .jh1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.16; font-weight: 800; letter-spacing: -0.01em; }
     .jintro { font-size: 15px; color: #555; line-height: 1.6; margin-top: 12px; max-width: 480px; }
     .jphoto { text-align: center; flex: none; }
-    .jphoto-img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; object-position: top; display: block; }
+    .jphoto-img { width: 158px; height: 158px; border-radius: 50%; object-fit: cover; object-position: top; display: block; }
     .jstack { margin-top: 34px; }
     .jstack-title, .jsec-title { font-size: 19px; font-weight: 700; }
     .jchips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -532,8 +532,8 @@
       .feat-grid, .cols3j { grid-template-columns: 1fr; }
     }
   
-    .feat-img.photo { height: 150px; overflow: hidden; }
-    .feat-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .feat-img.photo { height: 190px; overflow: hidden; background: #f1efe9; }
+    .feat-photo { width: 100%; height: 100%; object-fit: contain; display: block; }
     .apps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
     .app-mini { display: flex; align-items: center; gap: 12px; border: 1px solid #e7e7e3; border-radius: 12px; padding: 13px 15px; background: #fff; text-decoration: none; color: #111; }
     .app-mini-tx { display: flex; flex-direction: column; line-height: 1.35; }
@@ -576,23 +576,9 @@
           <div class="open-badge"><span class="dot"></span>Open to opportunities</div>
         </div>
       </div>
-
-      <div class="jstack">
-        <h2 class="jstack-title">Tech stack</h2>
-        <div class="jchips">
-          <span class="jchip"><b class="c-ps">Ps</b> Photoshop</span>
-          <span class="jchip"><b class="c-ai">Ai</b> Illustrator</span>
-          <span class="jchip"><b class="c-cv">C</b> Canva</span>
-          <span class="jchip"><b class="c-re">&#9883;</b> React</span>
-          <span class="jchip"><b class="c-js">JS</b> JavaScript</span>
-          <span class="jchip"><b class="c-gt">&#9670;</b> Git</span>
-        </div>
-      </div>
     </div>
 
 
-
-    
 
     <main>
       
@@ -623,6 +609,21 @@
               </div>
             </article>
           </div>
+        </div>
+      </section>
+      <section id="stack">
+        <div class="wrap">
+<div class="jstack" style="margin-top:0">
+        <h2 class="jstack-title">Tech stack</h2>
+        <div class="jchips">
+          <span class="jchip"><b class="c-ps">Ps</b> Photoshop</span>
+          <span class="jchip"><b class="c-ai">Ai</b> Illustrator</span>
+          <span class="jchip"><b class="c-cv">C</b> Canva</span>
+          <span class="jchip"><b class="c-re">&#9883;</b> React</span>
+          <span class="jchip"><b class="c-js">JS</b> JavaScript</span>
+          <span class="jchip"><b class="c-gt">&#9670;</b> Git</span>
+        </div>
+      </div>
         </div>
       </section>
 
