@@ -154,22 +154,22 @@
   }
 
   /* ---------- App project cards (Jordan) ---------- */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .card{
-    border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;
+    border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;
     display:flex;flex-direction:column;
   }
   .card-visual{
-    height:122px;background:#fbfbfa;border-bottom:1px solid var(--line-2);
-    display:flex;align-items:center;justify-content:center;padding:10px;
+    height:64px;background:#fbfbfa;border-bottom:1px solid var(--line-2);
+    display:flex;align-items:center;justify-content:center;padding:6px;
   }
-  .card-visual .app-logo{max-width:68%;max-height:104px;width:auto;height:auto;object-fit:contain}
-  .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
-  .card-body h3{font-size:14.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-  .card-body p{font-size:14px;color:var(--ink-2);flex:1}
-  .tags{display:flex;gap:7px;flex-wrap:wrap}
-  .tag{background:var(--chip);border-radius:6px;padding:4px 9px;font-size:12px;font-weight:500;color:var(--ink-2)}
-  .view-link{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:6px 0}
+  .card-visual .app-logo{max-width:56%;max-height:52px;width:auto;height:auto;object-fit:contain}
+  .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-body h3{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .card-body p{font-size:12.5px;line-height:1.45;color:var(--ink-2);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .tag{background:var(--chip);border-radius:6px;padding:3px 7px;font-size:11px;font-weight:500;color:var(--ink-2)}
+  .view-link{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;margin-top:2px;padding:2px 0}
   .view-link:hover{text-decoration:underline}
   .view-link.dead{color:var(--muted);font-weight:500}
   .view-link.dead:hover{text-decoration:none}
