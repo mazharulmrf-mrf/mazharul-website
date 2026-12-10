@@ -221,6 +221,16 @@
   /* ---------- About / Experience / Contact (Jordan) ---------- */
   .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:80px;padding-bottom:70px}
   .trio h2{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+  .about-sec h2{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+  .ac-row{display:grid;grid-template-columns:1.25fr 1fr;gap:64px}
+  .exp-row{display:grid;grid-template-columns:1fr 1fr;gap:64px;border-top:1px solid var(--line);margin-top:30px;padding-top:28px}
+  .e-item{margin-bottom:15px}
+  .e-item h3{font-size:15px;font-weight:700;line-height:1.35}
+  .e-item .d{font-size:13px;color:var(--muted);line-height:1.55;margin-top:2px}
+  .e-item .w{font-size:12.5px;color:#a3a39c;margin-top:2px}
+  .skills-row{border-top:1px solid var(--line);margin-top:14px;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .skills-row .sk-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:#a3a39c;margin-right:6px}
+  .sk-chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;background:#fff}
   .about-flex{display:flex;gap:16px;align-items:flex-start}
   .about-flex p{font-size:14.5px;color:var(--ink-2)}
   .about-flex img{width:74px;height:74px;border-radius:50%;object-fit:cover;flex:none}
@@ -273,6 +283,7 @@
     .design-grid{grid-template-columns:1fr 1fr}
     .services{grid-template-columns:1fr 1fr}
     .trio{grid-template-columns:1fr;gap:56px}
+    .ac-row,.exp-row{grid-template-columns:1fr;gap:40px}
   }
   @media (max-width: 680px){
     .wrap{padding:0 18px}
@@ -541,55 +552,47 @@
     </div>
   </section>
 
-  <!-- ABOUT / EXPERIENCE / CONTACT — Jordan -->
-  <section class="wrap trio" id="about">
-    <div>
-      <h2>About</h2>
-      <div class="about-flex">
-        <div>
-          <p>App builder and graphics designer from Bogra, Bangladesh. I studied Management at PSTU — and somewhere between classes I fell for design, then for building the apps I wished existed.</p>
-          <p style="margin-top:10px">Today I split my time between the products I build — StudyPlano and MGTLink — and design work for brands. BBA done, now an MBA in HRM.</p>
-        </div>
+  <!-- ABOUT / CONTACT + WORK / LEADERSHIP -->
+  <section class="wrap about-sec" id="about">
+    <div class="ac-row">
+      <div>
+        <h2>About</h2>
+        <p>Management graduate working across marketing, brand communications and HR — with 3+ years of design craft behind it. At ACI Fertilizer I worked on rural branding and marketing data; as General Secretary of PSTU HR Club I led a 250+ participant national STEM event with the ICT Ministry. I also build apps like StudyPlano and MGTLink.</p>
+        <p style="margin-top:10px"><strong>Education:</strong> MBA in HRM, PSTU (in progress) · BBA, Management Studies, PSTU</p>
+        <span class="open-pill"><span class="dot"></span>Open to opportunities</span>
       </div>
-      <span class="open-pill"><span class="dot"></span>Open to opportunities</span>
-    </div>
-
-    <div>
-      <h2>Experience</h2>
-      <div class="timeline">
-        <div class="t-item">
-          <h3>Marketing Intern — ACI Fertilizer</h3>
-          <p>Digital &amp; Business Solutions &middot; Jun – Sep 2025</p>
-        </div>
-        <div class="t-item">
-          <h3>Social Media Graphics Designer — Ganar Solutions</h3>
-          <p>Remote &middot; Feb – May 2025</p>
-        </div>
-        <div class="t-item">
-          <h3>Social Media Designer — Glassesbd</h3>
-          <p>100+ creatives delivered &middot; Aug 2022 – Jan 2025</p>
-        </div>
-        <div class="t-item">
-          <h3>BBA, Management Studies — PSTU</h3>
-          <p>2020 – 2025 &middot; MBA in HRM in progress</p>
+      <div id="contact">
+        <h2>Contact</h2>
+        <p class="contact-big">Let&rsquo;s build<br />something useful.</p>
+        <div class="contact-btns">
+          <a class="btn btn-black" href="mailto:mazharul.mrf@gmail.com?subject=New%20project">Start a project</a>
+          <div class="social-row">
+            <a href="https://www.facebook.com/mazharul.mrf" target="_blank" rel="noopener">Facebook &#8599;</a>
+            <a href="https://www.linkedin.com/in/mazharulmrf" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="https://www.behance.net/mazharulmrf" target="_blank" rel="noopener">Behance &#8599;</a>
+            <a href="https://github.com/mazharulmrf-mrf" target="_blank" rel="noopener">GitHub &#8599;</a>
+          </div>
         </div>
       </div>
     </div>
-
-    <div id="contact">
-      <h2>Contact</h2>
-      <p class="contact-big">Let&rsquo;s build<br />something useful.</p>
-      <div class="contact-btns">
-        <a class="btn btn-black" href="mailto:mazharul.mrf@gmail.com?subject=New%20project">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          Contact
-        </a>
-        <div class="social-row">
-          <a href="https://www.linkedin.com/in/mazharulmrf" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-          <a href="https://www.behance.net/mazharulmrf" target="_blank" rel="noopener">Behance &#8599;</a>
-          <a href="https://github.com/mazharulmrf-mrf" target="_blank" rel="noopener">GitHub &#8599;</a>
-        </div>
+    <div class="exp-row">
+      <div>
+        <h2>Work Experience</h2>
+        <div class="e-item"><h3>Marketing Intern — ACI Fertilizer, ACI PLC</h3><p class="d">Rural branding materials and marketing data &amp; reporting, coordinating between Marketing and Business Solutions teams.</p><p class="w">Jun – Sep 2025</p></div>
+        <div class="e-item"><h3>Social Media Graphics Designer — Ganar Solutions</h3><p class="d">Campaign assets across Facebook, Instagram and LinkedIn, keeping brand communication consistent.</p><p class="w">Feb – May 2025 · Remote</p></div>
+        <div class="e-item"><h3>Social Media Graphics Designer — Glassesbd.com</h3><p class="d">100+ creatives over 2.5 years for product launches, campaigns and seasonal promotions.</p><p class="w">Aug 2022 – Jan 2025 · Remote</p></div>
       </div>
+      <div>
+        <h2>Leadership &amp; Volunteering</h2>
+        <div class="e-item"><h3>General Secretary — HR Club, PSTU</h3><p class="d">Led the flagship STEM event &lsquo;Fireside Chat&rsquo; with the ICT Ministry — 250+ participants, full logistics and stakeholder coordination.</p><p class="w">Nov 2024 – Apr 2025</p></div>
+        <div class="e-item"><h3>Vice President — PSTU Travelers&rsquo; Society</h3><p class="d">Planned two tours (100 and 50 participants), managing budgets and vendor coordination.</p><p class="w">Sep 2024 – Aug 2025</p></div>
+        <div class="e-item"><h3>Chief of Staff &amp; Graphic Designer — Hult Prize at PSTU</h3><p class="d">Coordinated program operations and alignment across all teams of the global competition.</p><p class="w">Jan 2022 – Aug 2023</p></div>
+        <div class="e-item"><h3>Graphic Designer — PSTU Career Club</h3><p class="d">Visual content for career workshops and student engagement programs.</p><p class="w">Mar – Sep 2022</p></div>
+      </div>
+    </div>
+    <div class="skills-row">
+      <span class="sk-label">CORE SKILLS</span>
+      <span class="sk-chip">Team Leadership</span><span class="sk-chip">Project Coordination</span><span class="sk-chip">Stakeholder Management</span><span class="sk-chip">Event Management</span><span class="sk-chip">Brand Communications</span><span class="sk-chip">MS Office</span><span class="sk-chip">Google Workspace</span>
     </div>
   </section>
 
