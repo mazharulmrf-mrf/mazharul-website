@@ -216,6 +216,9 @@
 
   /* ---------- Services ---------- */
   .services{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .services.svc5{grid-template-columns:repeat(5,1fr)}
+  @media (max-width:960px){.services.svc5{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:680px){.services.svc5{grid-template-columns:1fr}}
   .svc-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:#a3a39c;margin:26px 0 14px}
   .svc-label:first-of-type{margin-top:0}
   .service{border-top:2px solid var(--ink);padding-top:16px}
@@ -546,7 +549,7 @@
   <section class="wrap" id="services">
     <div class="sec-head"><h2>What I do</h2></div>
     <div class="svc-label">DESIGN &amp; APPS</div>
-    <div class="services">
+    <div class="services svc5">
       <div class="service">
         <h3>App Building</h3>
         <p>Web and mobile apps people use every day, from first sketch to a working product.</p>
@@ -562,6 +565,10 @@
       <div class="service">
         <h3>Posters &amp; Print</h3>
         <p>Posters and flyers designed to be read at a glance.</p>
+      </div>
+      <div class="service">
+        <h3>Jersey Design</h3>
+        <p>Custom team jerseys — colours, patterns and sponsor placement, print-ready.</p>
       </div>
     </div>
     <div class="svc-label">MANAGEMENT, MARKETING &amp; LEADERSHIP</div>
