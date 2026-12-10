@@ -131,9 +131,10 @@
   .logo-word{font-weight:800;font-size:13px;letter-spacing:-.01em;color:var(--ink);text-align:center;white-space:nowrap}
 
   /* ---------- Sections ---------- */
-  section{padding:116px 0 84px;border-top:1px solid var(--line)}
+  section{border-top:1px solid var(--line)}
+  section.wrap{padding-top:64px;padding-bottom:64px}
   #stack{padding-top:72px;border-top:0}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:52px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:44px}
   .sec-head h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
   .sec-head a{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
   .sec-head a:hover{color:var(--ink)}
@@ -300,9 +301,9 @@
     .cards{grid-template-columns:1fr}
     .design-grid{grid-template-columns:1fr}
     .services{grid-template-columns:1fr}
-    section{padding-top:72px;padding-bottom:48px}
+    section.wrap{padding-top:48px;padding-bottom:48px}
     #stack{padding-top:44px}
-    .sec-head{flex-wrap:wrap}
+    .sec-head{flex-wrap:wrap;margin-bottom:36px}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
