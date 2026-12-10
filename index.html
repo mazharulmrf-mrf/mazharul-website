@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Mazharul — App Builder &amp; Graphic Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -337,6 +337,36 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
+  }
+
+  /* ---------- Dark theme ---------- */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e0e10;--ink:#f2f2f0;--ink-2:#c9ccd1;--muted:#9a9da3;
+      --line:#26262b;--line-2:#1d1d21;--chip:#1a1a1e;--black:#f2f2f0;
+    }
+    header{background:rgba(14,14,16,.92)}
+    .brand .m-mark{color:#111214}
+    .btn-black{color:#111214}
+    .btn-black:hover{background:#d8d8d4}
+    .btn-line{background:#151517;border-color:#333338}
+    .hero-panel{background:#151517}
+    .hero h1 .grey{color:#7d8189}
+    .hero-photo{background:#1a1a1e}
+    .logo-box{background:#fff;border-radius:8px;padding:3px 8px}
+    .card{background:#151517}
+    .card-visual{background:#fff}
+    .design-card{background:#151517}
+    .filter-btn{background:#151517;border-color:#333338}
+    .filter-btn.active{background:#f2f2f0;color:#111214;border-color:#f2f2f0}
+    .svc-chip,.sk-chip{background:#151517}
+    .social-row a.soc-icon{background:#151517;border-color:#333338}
+    .social-row a.soc-icon:hover{background:#f2f2f0;color:#111214;border-color:#f2f2f0}
+    .open-pill{background:#12261a;border-color:#1d4030;color:#5fd68f}
+    .t-item::before{background:#0e0e10;border-color:#4a4d52}
+    footer{background:#0e0e10}
+    .nav-links{background:#0e0e10}
+    .show-more-card{background:#151517}
   }
 </style>
   <meta name="google-site-verification" content="rcCxs3C5Z68Ysctn9_Lfzr447KuJ4zZFo6QKg8435hQ" />
